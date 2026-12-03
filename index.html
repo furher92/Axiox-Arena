@@ -788,5 +788,90 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')kapat();});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',basla);else basla();
 })();
 </script>
+<script id="axEkstra">
+/* ⚔️ AXIOX Arena ekstra: 📝 Deneme Sınavı · ⏳ Sınav Geri Sayımı · 📊 İlerleme · 🤝 Düello · 🎄 Yılbaşı */
+(function(){
+var D=function(){try{return state.aktifDil||'tr';}catch(e){return 'tr';}};
+var M={
+tr:{den:'Deneme Sınavı',denA:'20 soru · 15 dakika · tüm dersler',gs:'Sınava kalan',gun:'gün',tah:'tahmini',ilr:'İlerleme',ilrA:'Ders ders doğru oranın',due:'Arkadaşla Düello',dueA:'Aynı 10 soruyu çözün, kim daha iyi?',yeni:'Yeni düello başlat',kat:'Koda katıl',kod:'Düello kodu',skr:'Arkadaşının skoru (isteğe bağlı)',bas:'Başla',soru:'Soru',cev:'Cevap',gon:'Cevapla',bitti:'Bitti!',net:'Net',dgr:'Doğru',ynl:'Yanlış',bos:'Boş',sure:'Süre',pay:'📤 Paylaş',kap:'Kapat',kaz:'🏆 Kazandın!',kyb:'😅 Arkadaşın kazandı',ber:'🤝 Berabere',hic:'Henüz veri yok — biraz soru çöz!',ulke:'Önce bir sınav sistemi seç',sec:'Sınav sistemini seç',bos2:'Boş bırak',kodVer:'Bu kodu arkadaşına gönder:',ozel:'⚔️ Arena'},
+ru:{den:'Пробный экзамен',denA:'20 вопросов · 15 минут · все предметы',gs:'До экзамена',gun:'дн.',tah:'ориентировочно',ilr:'Прогресс',ilrA:'Доля верных ответов по предметам',due:'Дуэль с другом',dueA:'Решите одни и те же 10 вопросов — кто лучше?',yeni:'Новая дуэль',kat:'Войти по коду',kod:'Код дуэли',skr:'Счёт друга (необязательно)',bas:'Начать',soru:'Вопрос',cev:'Ответ',gon:'Ответить',bitti:'Готово!',net:'Итог',dgr:'Верно',ynl:'Неверно',bos:'Пропущено',sure:'Время',pay:'📤 Поделиться',kap:'Закрыть',kaz:'🏆 Ты победил!',kyb:'😅 Победил друг',ber:'🤝 Ничья',hic:'Данных пока нет — реши несколько вопросов!',ulke:'Сначала выбери систему экзаменов',sec:'Выбери систему экзаменов',bos2:'Пропустить',kodVer:'Отправь этот код другу:',ozel:'⚔️ Арена'},
+uk:{den:'Пробний іспит',denA:'20 питань · 15 хвилин · усі предмети',gs:'До іспиту',gun:'дн.',tah:'орієнтовно',ilr:'Прогрес',ilrA:'Частка правильних відповідей за предметами',due:'Дуель з другом',dueA:'Розв’яжіть ті самі 10 питань — хто краще?',yeni:'Нова дуель',kat:'Увійти за кодом',kod:'Код дуелі',skr:'Рахунок друга (необов’язково)',bas:'Почати',soru:'Питання',cev:'Відповідь',gon:'Відповісти',bitti:'Готово!',net:'Підсумок',dgr:'Правильно',ynl:'Неправильно',bos:'Пропущено',sure:'Час',pay:'📤 Поділитися',kap:'Закрити',kaz:'🏆 Ти переміг!',kyb:'😅 Переміг друг',ber:'🤝 Нічия',hic:'Даних поки немає — розв’яжи кілька питань!',ulke:'Спочатку обери систему іспитів',sec:'Обери систему іспитів',bos2:'Пропустити',kodVer:'Надішли цей код другові:',ozel:'⚔️ Арена'},
+ka:{den:'საცდელი გამოცდა',denA:'20 კითხვა · 15 წუთი · ყველა საგანი',gs:'გამოცდამდე',gun:'დღე',tah:'სავარაუდოდ',ilr:'პროგრესი',ilrA:'სწორი პასუხების წილი საგნების მიხედვით',due:'დუელი მეგობართან',dueA:'ამოხსენით ერთი და იგივე 10 კითხვა — ვინ უკეთესია?',yeni:'ახალი დუელი',kat:'კოდით შესვლა',kod:'დუელის კოდი',skr:'მეგობრის ქულა (არასავალდებულო)',bas:'დაწყება',soru:'კითხვა',cev:'პასუხი',gon:'პასუხი',bitti:'დასრულდა!',net:'შედეგი',dgr:'სწორი',ynl:'არასწორი',bos:'გამოტოვებული',sure:'დრო',pay:'📤 გაზიარება',kap:'დახურვა',kaz:'🏆 შენ გაიმარჯვე!',kyb:'😅 მეგობარმა გაიმარჯვა',ber:'🤝 ფრე',hic:'მონაცემები ჯერ არ არის — ამოხსენი რამდენიმე კითხვა!',ulke:'ჯერ აირჩიე გამოცდის სისტემა',sec:'აირჩიე გამოცდის სისტემა',bos2:'გამოტოვება',kodVer:'გაუგზავნე ეს კოდი მეგობარს:',ozel:'⚔️ არენა'},
+hk:{den:'模擬考試',denA:'20 題 · 15 分鐘 · 全部科目',gs:'距離考試',gun:'日',tah:'預計',ilr:'進度',ilrA:'各科答啱比率',due:'同朋友對決',dueA:'做同樣 10 條題目，睇邊個叻啲？',yeni:'開新對決',kat:'用代碼加入',kod:'對決代碼',skr:'朋友分數（可選）',bas:'開始',soru:'題目',cev:'答案',gon:'作答',bitti:'完成！',net:'總結',dgr:'啱',ynl:'錯',bos:'略過',sure:'時間',pay:'📤 分享',kap:'關閉',kaz:'🏆 你贏咗！',kyb:'😅 朋友贏咗',ber:'🤝 打和',hic:'暫時未有數據 — 做幾條題目先！',ulke:'請先揀考試制度',sec:'揀考試制度',bos2:'略過',kodVer:'將呢個代碼傳俾朋友：',ozel:'⚔️ 競技場'}};
+var T=function(k){return (M[D()]||M.tr)[k]||M.tr[k];};
+var LS=function(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}};
+/* sınav tarihleri — TR: ÖSYM 2027 takvimi (TYT 19 Haz); RU: ЕГЭ-2027 taslak takvim (1 Haz); UA/GE: 2027 takvimi açıklanmadı → 2026'ya göre tahmini */
+var SINAV={tr:{t:'2027-06-19',ad:'YKS · TYT',kes:1},ru:{t:'2027-06-01',ad:'ЕГЭ',kes:1},ua:{t:'2027-05-20',ad:'НМТ',kes:0},ge:{t:'2027-07-02',ad:'ერთიანი ეროვნული გამოცდები',kes:0}};
+function ulke(){try{return state.secilenUlke;}catch(e){return null;}}
+function kalanGun(k){var x=SINAV[k];if(!x)return null;var f=Math.ceil((new Date(x.t+'T09:00:00')-new Date())/864e5);return f;}
+var st=document.createElement('style');st.textContent=
+'.axEP{position:fixed;inset:0;z-index:10050;background:rgba(8,2,4,.8);display:flex;align-items:center;justify-content:center;padding:12px}.axEP .k{background:#1a0a0e;color:#f3e6e8;border:2px solid #e10a17;border-radius:16px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:18px;font-family:inherit}'+
+'.axEP h2{margin:0 0 6px;font-size:21px}.axEP .a{opacity:.75;font-size:14px;margin-bottom:10px}.axEP .q{font-size:20px;font-weight:700;margin:14px 0;text-align:center;line-height:1.35}.axEP input{width:100%;box-sizing:border-box;font-size:20px;padding:10px;border-radius:10px;border:2px solid #e10a17;background:#0f0507;color:#fff;text-align:center}'+
+'.axEP button{margin:6px 4px 0 0;padding:10px 15px;border-radius:10px;border:0;background:#e10a17;color:#fff;font-weight:700;font-size:15px;cursor:pointer}.axEP button.g{background:#3a1a20}.axEP .sc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.axEP .sc button{margin:0;background:#2a1015;border:1px solid #5a2a33}'+
+'.axEP .bar{height:8px;background:#3a1a20;border-radius:6px;overflow:hidden;margin:4px 0 10px}.axEP .bar b{display:block;height:100%;background:#e10a17}.axEP .ust{display:flex;justify-content:space-between;font-size:14px;opacity:.85}.axEP table{width:100%;border-collapse:collapse;font-size:14px}.axEP td{padding:5px;border-bottom:1px solid #3a1a20}'+
+'#axGS{position:fixed;right:12px;top:12px;z-index:9989;background:rgba(20,5,8,.92);border:2px solid #e10a17;border-radius:12px;padding:6px 10px;color:#fff;font-size:13px;font-weight:700;text-align:center;pointer-events:none}#axGS b{display:block;font-size:20px;color:#ffd23f}'+
+'#axYB{position:fixed;left:0;right:0;top:0;height:12px;z-index:9988;pointer-events:none;display:flex;justify-content:space-around}#axYB i{width:8px;height:11px;border-radius:50%;animation:axIs 1.6s infinite}@keyframes axIs{0%,100%{opacity:.3}50%{opacity:1}}';
+document.head.appendChild(st);
+function panel(h){var o=document.querySelector('.axEP');if(o)o.remove();var d=document.createElement('div');d.className='axEP';d.innerHTML='<div class="k">'+h+'</div>';document.body.appendChild(d);return d;}
+function kb(){return '<button class="g" onclick="axEPKapat()">'+T('kap')+'</button>';}
+var sayac=null;window.axEPKapat=function(){clearInterval(sayac);window._axModAktif=false;var o=document.querySelector('.axEP');if(o)o.remove();if(window._axEskiRnd){Math.random=window._axEskiRnd;window._axEskiRnd=null;}};
+function esc(x){return String(x).replace(/</g,'&lt;');}
+/* ⏳ geri sayım rozeti (ülke seçilince, quiz dışında) */
+function gsCiz(){var e=document.getElementById('axGS'),u=ulke(),gr=null;try{gr=state.ekran;}catch(x){}
+ if(!u||!SINAV[u.kod]||gr==='quiz'||document.querySelector('.axEP')){if(e)e.remove();return;}var f=kalanGun(u.kod);if(f===null||f<0){if(e)e.remove();return;}
+ if(!e){e=document.createElement('div');e.id='axGS';document.body.appendChild(e);}e.innerHTML=SINAV[u.kod].ad+'<b>'+f+' '+T('gun')+'</b>'+(SINAV[u.kod].kes?'':'<small style="opacity:.7">('+T('tah')+')</small>');}
+setInterval(gsCiz,1500);
+/* 🎄 yılbaşı girlandı (20 Ara – 7 Oca) */
+(function(){var d=new Date(),m=d.getMonth()+1,g=d.getDate();if(!((m===12&&g>=20)||(m===1&&g<=7)))return;var gl=document.createElement('div');gl.id='axYB';var R=['#ff4d4d','#ffd23f','#4dd9ff','#7dff7a','#ff7ae0'];for(var i=0;i<20;i++){var x=document.createElement('i');x.style.background=R[i%5];x.style.animationDelay=(i%5)*.3+'s';gl.appendChild(x);}(document.body||document.documentElement).appendChild(gl);})();
+/* 📊 ilerleme: her cevabı ders bazında kaydet */
+if(typeof cevapKontrol==='function'){var eskiCK=cevapKontrol;cevapKontrol=function(ok){try{if(!window._axModAktif&&state.secilenKonu){var P=LS('ax_ilerleme')||{},id=state.secilenKonu.id;P[id]=P[id]||{d:0,y:0};ok?P[id].d++:P[id].y++;LS('ax_ilerleme',P);}}catch(e){}return eskiCK.apply(this,arguments);};window.cevapKontrol=cevapKontrol;}
+function konular(u){try{return (KONULAR[u.kod]||[]).filter(function(k){return k.calisir;});}catch(e){return [];}}
+function konuAd(id){try{for(var k in KONULAR)for(var i=0;i<KONULAR[k].length;i++)if(KONULAR[k][i].id===id)return al(KONULAR[k][i].ad,D());}catch(e){}return id;}
+window.axIlerleme=function(){var P=LS('ax_ilerleme')||{},ids=Object.keys(P);if(!ids.length){panel('<h2>📊 '+T('ilr')+'</h2><div class="a">'+T('hic')+'</div>'+kb());return;}
+ ids.sort(function(a,b){var x=P[a],y=P[b];return (y.d/(y.d+y.y))-(x.d/(x.d+x.y));});
+ panel('<h2>📊 '+T('ilr')+'</h2><div class="a">'+T('ilrA')+'</div>'+ids.map(function(id){var x=P[id],n=x.d+x.y,y=Math.round(x.d/n*100);return '<div class="ust"><span>'+esc(konuAd(id))+'</span><span>'+y+'% · '+x.d+'/'+n+'</span></div><div class="bar"><b style="width:'+y+'%;background:'+(y>=70?'#3ecf6a':y>=40?'#ffb21a':'#e10a17')+'"></b></div>';}).join('')+kb());};
+/* tohumlu rastgele */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+function soruSeti(u,n,seed){var K=konular(u);if(!K.length)return [];var es=Math.random;if(seed!=null)Math.random=rng(seed);var S=[];try{for(var i=0;i<n;i++){var k=K[i%K.length];var q=soruUret(k.id);S.push({k:k.id,q:q});}}finally{Math.random=es;}
+ if(seed!=null){var r=rng(seed+1);for(var i=S.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=S[i];S[i]=S[j];S[j]=t;}}return S;}
+function sinav(baslik,S,sureSn,bitince){var i=0,sonuc=[],bitis=sureSn?Date.now()+sureSn*1000:0;window._axModAktif=true;
+ function bitir(){clearInterval(sayac);window._axModAktif=false;while(sonuc.length<S.length)sonuc.push(null);bitince(sonuc);}
+ function ciz(){if(i>=S.length)return bitir();var s=S[i].q,secs=s.secenek;
+  var p=panel('<div class="ust"><span>'+baslik+'</span><span id="axEPs"></span></div><div class="ust"><span>'+esc(konuAd(S[i].k))+'</span><span>'+T('soru')+' '+(i+1)+'/'+S.length+'</span></div><div class="bar"><b style="width:'+(i/S.length*100)+'%"></b></div><div class="q">'+s.metinStr+(s.tam?'':' = ?')+'</div>'+
+  (secs?'<div class="sc">'+secs.map(function(x,j){return '<button data-j="'+j+'">'+x+'</button>';}).join('')+'</div>':'<input id="axEPin" inputmode="decimal" autocomplete="off" placeholder="'+T('cev')+'"><button id="axEPok">'+T('gon')+'</button>')+
+  '<button class="g" id="axEPbos">'+T('bos2')+'</button>'+kb());
+  function cevap(ok){sonuc.push(ok);try{ok?sesDogru():sesYanlis();}catch(e){}i++;ciz();}
+  if(secs)p.querySelectorAll('.sc button').forEach(function(b){b.onclick=function(){cevap(secs[+b.dataset.j]===s.cevap);};});
+  else{var inp=p.querySelector('#axEPin');setTimeout(function(){inp.focus();},50);var go=function(){var v=parseFloat(inp.value.replace(',','.'));if(isNaN(v))return;cevap(Math.abs(v-s.cevap)<0.001);};p.querySelector('#axEPok').onclick=go;inp.onkeydown=function(e){if(e.key==='Enter')go();};}
+  p.querySelector('#axEPbos').onclick=function(){sonuc.push(null);i++;ciz();};tik();}
+ function tik(){var e=document.getElementById('axEPs');if(!e||!bitis)return;var k=Math.max(0,Math.round((bitis-Date.now())/1000));e.textContent='⏱ '+Math.floor(k/60)+':'+String(k%60).padStart(2,'0');if(k<=0)bitir();}
+ clearInterval(sayac);if(bitis)sayac=setInterval(tik,500);ciz();}
+function ulkeGerek(){var u=ulke();if(!u){panel('<h2>⚔️</h2><div class="a">'+T('ulke')+'</div><button onclick="axEPKapat();state.ekran=\'ulke_sec\';render();">'+T('sec')+'</button>'+kb());return null;}return u;}
+/* 📝 deneme sınavı */
+window.axDeneme=function(){var u=ulkeGerek();if(!u)return;var S=soruSeti(u,20,null);
+ sinav('📝 '+T('den'),S,900,function(R){var dg=0,yn=0,bs=0,ders={};R.forEach(function(x,i){var k=S[i].k;ders[k]=ders[k]||{d:0,y:0,b:0};if(x===true){dg++;ders[k].d++;}else if(x===false){yn++;ders[k].y++;}else{bs++;ders[k].b++;}});
+  var net=u.kod==='tr'?(dg-yn/4):dg;var H=LS('ax_deneme')||[];H.unshift({t:Date.now(),u:u.kod,net:net,dg:dg,yn:yn});LS('ax_deneme',H.slice(0,20));
+  panel('<h2>📝 '+T('bitti')+'</h2><div class="q">'+T('net')+': '+(Math.round(net*100)/100)+' / 20</div><div class="a">✅ '+T('dgr')+': '+dg+' · ❌ '+T('ynl')+': '+yn+' · ⬜ '+T('bos')+': '+bs+(u.kod==='tr'?' · (4 yanlış = 1 doğru)':'')+'</div><table>'+
+   Object.keys(ders).map(function(k){var x=ders[k];return '<tr><td>'+esc(konuAd(k))+'</td><td>✅'+x.d+'</td><td>❌'+x.y+'</td><td>⬜'+x.b+'</td></tr>';}).join('')+'</table>'+
+   (H.length>1?'<div class="a" style="margin-top:10px">📈 '+H.slice(0,5).map(function(h){return Math.round(h.net*100)/100;}).join(' · ')+'</div>':'')+kb());});};
+/* 🤝 düello: aynı kod = aynı 10 soru */
+window.axDuello=function(){var u=ulkeGerek();if(!u)return;
+ panel('<h2>🤝 '+T('due')+'</h2><div class="a">'+T('dueA')+'</div><button onclick="axDuelloBasla()">'+T('yeni')+'</button><div style="margin-top:14px"><input id="axKod" placeholder="'+T('kod')+' (AX-…)" style="margin-bottom:6px"><input id="axSkr" inputmode="numeric" placeholder="'+T('skr')+'"><button onclick="axDuelloBasla(document.getElementById(\'axKod\').value,document.getElementById(\'axSkr\').value)">'+T('kat')+'</button></div>'+kb());};
+window.axDuelloBasla=function(kod,rakip){var u=ulke();if(!u)return;var seed;
+ if(kod){var m=String(kod).toUpperCase().match(/AX-([A-Z]{2})-(\d{3,6})/);if(!m)return;seed=+m[2];var uk={TR:'tr',RU:'ru',UA:'ua',GE:'ge'}[m[1]];if(uk&&uk!==u.kod){try{var U=ULKELER.find(function(x){return x.kod===uk;});if(U){state.secilenUlke=U;u=U;}}catch(e){}}}
+ else seed=100000+Math.floor(Math.random()*899999);
+ var KOD='AX-'+u.kod.toUpperCase()+'-'+seed;var S=soruSeti(u,10,seed);
+ panel('<h2>🤝 '+T('due')+'</h2><div class="a">'+T('kodVer')+'</div><div class="q" style="font-size:26px;letter-spacing:2px">'+KOD+'</div><button id="axDB">'+T('bas')+'</button>'+kb()).querySelector('#axDB').onclick=function(){
+  sinav('🤝 '+KOD,S,0,function(R){var dg=R.filter(function(x){return x===true;}).length,rk=parseInt(rakip,10),son='';
+   if(!isNaN(rk))son='<div class="q">'+(dg>rk?T('kaz'):dg<rk?T('kyb'):T('ber'))+'</div><div class="a">'+dg+' – '+rk+'</div>';
+   var txt='⚔️ AXIOX Arena · '+T('due')+'\n'+KOD+'\n'+dg+'/10 '+R.map(function(x){return x?'🟩':'🟥';}).join('')+'\nfurher92.github.io/Axiox-Arena';window._axDueTxt=txt;
+   panel('<h2>🤝 '+T('bitti')+'</h2><div class="q">'+dg+'/10</div><div class="q" style="font-size:18px">'+R.map(function(x){return x?'🟩':'🟥';}).join('')+'</div>'+son+'<div class="a">'+T('kodVer')+' <b>'+KOD+'</b></div><button onclick="axDuePaylas()">'+T('pay')+'</button>'+kb());});};};
+window.axDuePaylas=function(){var t=window._axDueTxt||'';try{if(navigator.share){navigator.share({text:t});return;}}catch(e){}try{navigator.clipboard.writeText(t);}catch(e){}alert(t);};
+/* menüye ekle */
+var esk=window.axMenuAc;if(esk){window.axMenuAc=function(){esk();var m=document.querySelector('.axMenu');if(!m)return;var ilk=m.querySelectorAll('button.m')[2];if(!ilk)return;var cl="document.querySelectorAll('.axMenu').forEach(function(x){x.remove();});";
+ var h='<div class="alt" style="margin-top:6px">'+T('ozel')+'</div><button class="m" onclick="'+cl+'axDeneme()"><span>📝</span>'+T('den')+'</button><button class="m" onclick="'+cl+'axDuello()"><span>🤝</span>'+T('due')+'</button><button class="m" onclick="'+cl+'axIlerleme()"><span>📊</span>'+T('ilr')+'</button>';
+ var d=document.createElement('div');d.innerHTML=h;while(d.firstChild)ilk.parentNode.insertBefore(d.firstChild,ilk);};}
+})();
+</script>
 </body>
 </html>
