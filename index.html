@@ -112,7 +112,8 @@ body.cadilar #cadilarDekor{display:block;}
 <button class="tema-btn" id="temaBtn" title="Cadılar Bayramı teması">🎃</button>
 <div id="app"></div>
 
-<script>
+<script>window.axTr=function(k){var L={mn:["Ana Menü", "Главное меню", "Головне меню", "მთავარი მენიუ", "主選單"],ss:["Sınav Sistemi Seç", "Выбрать экзамен", "Обрати іспит", "გამოცდის არჩევა", "揀考試制度"],me:["Menü", "Меню", "Меню", "მენიუ", "選單"],ses:["Ses Aç / Kapat", "Звук вкл/выкл", "Звук увімк/вимк", "ხმა ჩართ./გამორთ.", "開／關聲音"],lis:["Hakkında & Lisans", "О программе и лицензия", "Про програму та ліцензія", "შესახებ და ლიცენზია", "關於與授權"],kap:["Kapat", "Закрыть", "Закрити", "დახურვა", "關閉"],off:["📴 Çevrimdışı mod", "📴 Офлайн-режим", "📴 Офлайн-режим", "📴 ოფლაინ რეჟიმი", "📴 離線模式"],kis:["Kış Teması (aç/kapa)", "Зимняя тема (вкл/выкл)", "Зимова тема (увімк/вимк)", "ზამთრის თემა (ჩართ./გამორთ.)", "冬季主題（開／關）"],kt:["Kar Topu Atmaca", "Снежки", "Сніжки", "თოვლის გუნდები", "擲雪球"],KT:["KAR TOPU ATMACA", "СНЕЖКИ", "СНІЖКИ", "თოვლის გუნდები", "擲雪球"],pu:["Puan", "Очки", "Очки", "ქულა", "分數"],yar:["Kardan adamlara ve penguenlere tıkla/dokun · altın hediye kutusu +5 · kediye atma −3", "Жми на снеговиков и пингвинов · золотой подарок +5 · в кота не бросай −3", "Тисни на сніговиків і пінгвінів · золотий подарунок +5 · у кота не кидай −3", "დააჭირე თოვლის კაცებს და პინგვინებს · ოქროს საჩუქარი +5 · კატას ნუ ესვრი −3", "撳雪人同企鵝 · 金色禮物盒 +5 · 唔好掟隻貓 −3"],yen:["↻ Yeniden", "↻ Заново", "↻ Знову", "↻ თავიდან", "↻再玩"],sb:["Süre bitti! Puan: ", "Время вышло! Очки: ", "Час вийшов! Очки: ", "დრო ამოიწურა! ქულა: ", "時間到！分數："],su:["Süre", "Время", "Час", "დრო", "時間"]};var i={tr:0,ru:1,uk:2,ka:3,hk:4}[(typeof state!=='undefined'&&state.aktifDil)||'tr']||0;return (L[k]||[k])[i]||(L[k]||[k])[0];};
+
 // ═══════════════════════════════════════════════
 // AXIOX Arena — HTML5 versiyonu
 // Android/Kotlin kaynağından birebir uyarlandı:
@@ -158,10 +159,19 @@ const ULKELER = [
   { kod: "tr", gorunenAd: "Türkiye", sinavAdi: "TYT-AYT (YKS)", sinavHK: "大學入學考試 TYT-AYT (YKS)", dil: DILLER.TR },
   { kod: "ru", gorunenAd: "Rusya", sinavAdi: "ЕГЭ", sinavHK: "國家統一考試 (ЕГЭ)", dil: DILLER.RU },
   { kod: "ua", gorunenAd: "Ukrayna", sinavAdi: "НМТ", sinavHK: "國家多科目測試 (НМТ)", dil: DILLER.UK },
-  { kod: "ge", gorunenAd: "Gürcistan", sinavAdi: "ერთიანი ეროვნული გამოცდები", sinavHK: "全國統一考試", dil: DILLER.KA }
+  { kod: "ge", gorunenAd: "Gürcistan", sinavAdi: "ერთიანი ეროვნული გამოცდები", sinavHK: "全國統一考試", dil: DILLER.KA },
+  { kod: "hk", gorunenAd: "Hong Kong · Beta", sinavAdi: "HKDSE · BETA", sinavHK: "香港中學文憑考試 (HKDSE) · 測試版", dil: DILLER.HK }
 ];
 
 const KONULAR = {
+  hk: [
+    { id: "dse_matematik", ad: metin("HKDSE Matematik (Zorunlu) · Beta", "HKDSE Математика · бета", "HKDSE Математика · бета", "HKDSE მათემატიკა · ბეტა", "數學（必修部分）· 測試版"), zorunlu: true, calisir: true },
+    { id: "dse_m2", ad: metin("HKDSE Matematik Uzatma M1/M2 · Beta", "HKDSE Математика M1/M2 · бета", "HKDSE Математика M1/M2 · бета", "HKDSE მათემატიკა M1/M2 · ბეტა", "數學延伸部分 M1/M2 · 測試版"), zorunlu: false, calisir: true },
+    { id: "dse_cn", ad: metin("Çin Dili", "", "", "", "中國語文"), zorunlu: true, calisir: false },
+    { id: "dse_en", ad: metin("İngilizce", "", "", "", "英國語文"), zorunlu: true, calisir: false },
+    { id: "dse_csd", ad: metin("Vatandaşlık ve Sosyal Gelişim", "", "", "", "公民與社會發展"), zorunlu: true, calisir: false },
+    { id: "dse_fizik", ad: metin("Fizik", "", "", "", "物理"), zorunlu: false, calisir: false }
+  ],
   tr: [
     { id: "tyt_matematik", ad: metin("TYT Matematik", "Математика TYT (Турция)", "Математика TYT (Туреччина)", "მათემატიკა TYT (თურქეთი)", "TYT 數學"), zorunlu: true, calisir: true },
     { id: "tyt_turkce", ad: metin("TYT Türkçe", "", "", "", "TYT 土耳其語"), zorunlu: true, calisir: true },
@@ -217,7 +227,7 @@ function ileriMatematikSorusuUret() {
 function soruUret(konuId) {
   const fen = fenSoruUret(konuId, state.aktifDil === "hk" && state.secilenUlke ? state.secilenUlke.dil : state.aktifDil);
   if (fen) return fen;
-  return konuId.includes("ayt_matematik") ? ileriMatematikSorusuUret() : temelMatematikSorusuUret();
+  return (konuId.includes("ayt_matematik")||konuId==="dse_m2") ? ileriMatematikSorusuUret() : temelMatematikSorusuUret();
 }
 
 // ═══════ AXIOX Arena · Fen ve Tarih soruları (çevrimdışı, cihazda üretilir) ═══════
@@ -368,7 +378,7 @@ const BAYRAK={
  hk:"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="30" height="20" fill="#DE2910"/><g fill="#fff" transform="translate(15 10)"><path d="M0-1C-1-4 1-6 2-6.5 1-4 2-2.5 0-1Z"/><path d="M0-1C-1-4 1-6 2-6.5 1-4 2-2.5 0-1Z" transform="rotate(72)"/><path d="M0-1C-1-4 1-6 2-6.5 1-4 2-2.5 0-1Z" transform="rotate(144)"/><path d="M0-1C-1-4 1-6 2-6.5 1-4 2-2.5 0-1Z" transform="rotate(216)"/><path d="M0-1C-1-4 1-6 2-6.5 1-4 2-2.5 0-1Z" transform="rotate(288)"/></g></svg>'),
 };
 const DIL_ETIKET = [["tr","TR"],["ru","RU"],["uk","UA"],["ka","GE"],["hk","HK"]];
-const ULKE_AD_HK = { tr: "土耳其", ru: "俄羅斯", ua: "烏克蘭", ge: "格魯吉亞" };
+const ULKE_AD_HK = { tr: "土耳其", ru: "俄羅斯", ua: "烏克蘭", ge: "格魯吉亞", hk: "香港 · 測試版" };
 function renderBaslangic() {
   const dil = state.aktifDil;
   app.innerHTML = `
@@ -396,7 +406,7 @@ function renderUlkeSec() {
   ULKELER.forEach(ulke => {
     const btn = document.createElement("button");
     btn.className = "card";
-    btn.innerHTML = `<span class="ux">${({TR:"🎓",RU:"📘",UA:"📗",GE:"📙"})[ulke.kod]||"🎓"}</span><div><div class="ad">${state.aktifDil==="hk"?(ULKE_AD_HK[ulke.kod]||ulke.gorunenAd):ulke.gorunenAd}</div><div class="sinav">${state.aktifDil==="hk"?(ulke.sinavHK||ulke.sinavAdi):ulke.sinavAdi}</div></div><span class="ok">›</span>`;
+    btn.innerHTML = `<span class="ux">${({TR:"🎓",RU:"📘",UA:"📗",GE:"📙",HK:"🧪"})[ulke.kod.toUpperCase()]||"🎓"}</span><div><div class="ad">${state.aktifDil==="hk"?(ULKE_AD_HK[ulke.kod]||ulke.gorunenAd):ulke.gorunenAd}</div><div class="sinav">${state.aktifDil==="hk"?(ulke.sinavHK||ulke.sinavAdi):ulke.sinavAdi}</div></div><span class="ok">›</span>`;
     btn.onclick = () => {
       state.secilenUlke = ulke;
       if (state.aktifDil !== "hk") state.aktifDil = ulke.dil;
@@ -685,12 +695,12 @@ body{background:radial-gradient(ellipse at 50% -10%,#3a0a10 0%,#120a0e 45%,#0707
 (function(){function kapat(){document.querySelectorAll('.axMenu').forEach(function(x){x.remove();});}
 function ac(h){kapat();var d=document.createElement('div');d.className='axMenu';d.innerHTML='<div class="k">'+h+'</div>';d.onclick=function(e){if(e.target===d)kapat();};document.body.appendChild(d);}
 window.axLisans=function(){if(typeof state!=='undefined'&&state.aktifDil==='hk'){ac('<h2>ℹ️ 關於與<b>授權</b></h2><div class="alt">AXIOX Arena · Web</div><div class="lis"><b>© 2026 Catanadev · Furkan Çatanaoğlu.</b> 版權所有。<br><br>⚔️ AXIOX Arena 係一個獨立嘅應試練習遊戲。考試名稱（TYT-AYT、ЕГЭ、НМТ、格魯吉亞全國考試）只用嚟說明課題範圍，同 ÖSYM 或者其他國家嘅官方機構冇任何關係。<br><br>🧮 題目由程式即時產生。🎨 圖示同插圖屬 Catanadev 所有。🔊 音效由程式產生（冇錄音檔案）。<br><br>🔒 唔使開戶口，唔會收集個人資料；所有嘢都留喺呢部裝置。<br><br>未經許可，禁止複製、出售或者分發。</div><button class="m" onclick="axMenuAc()"><span>←</span>返回</button>');return;}ac('<h2>ℹ️ Hakkında & <b>Lisans</b></h2><div class="alt">AXIOX Arena · Web 1.2.1</div><div class="lis"><b>© 2026 Catanadev · Furkan Çatanaoğlu.</b> Tüm hakları saklıdır.<br><br>⚔️ AXIOX Arena bağımsız bir sınav hazırlık oyunudur. Sınav adları (TYT-AYT, ЕГЭ, НМТ, Gürcistan ulusal sınavları) yalnızca konu kapsamını belirtmek içindir; ÖSYM ya da diğer ülkelerin resmî kurumlarıyla hiçbir bağı yoktur.<br><br>🧮 Sorular oyun içinde kodla üretilir. 🎨 İkon ve çizimler Catanadev\'indir. 🔊 Sesler kodla üretilir (kayıtlı ses dosyası yok).<br><br>🔒 Hesap yok, kişisel veri toplanmaz; her şey bu cihazda kalır.<br><br>İzinsiz kopyalanması, satılması ve dağıtılması yasaktır.</div><button class="m" onclick="axMenuAc()"><span>←</span>Geri</button>');};
-window.axMenuAc=function(){ac('<h2>☰ <b>AXIOX</b> Arena</h2><div class="alt">'+((typeof state!=='undefined'&&state.aktifDil==='hk')?'選單':'Menü')+'</div>'+
- '<button class="m" onclick="document.querySelectorAll(\'.axMenu\').forEach(x=>x.remove());state.ekran=\'baslangic\';render();"><span>🏠</span>'+((typeof state!=='undefined'&&state.aktifDil==='hk')?'主選單':'Ana Menü')+'</button>'+
- '<button class="m" onclick="document.querySelectorAll(\'.axMenu\').forEach(x=>x.remove());state.ekran=\'ulke_sec\';render();"><span>🌍</span>'+((typeof state!=='undefined'&&state.aktifDil==='hk')?'揀考試制度':'Sınav Sistemi Seç')+'</button>'+
- '<button class="m" onclick="document.getElementById(\'sesBtn\')&&document.getElementById(\'sesBtn\').click()"><span>🔊</span>'+((typeof state!=='undefined'&&state.aktifDil==='hk')?'開／關聲音':'Ses Aç / Kapat')+'</button>'+
- '<button class="m" onclick="axLisans()"><span>ℹ️</span>'+((typeof state!=='undefined'&&state.aktifDil==='hk')?'關於與授權':'Hakkında & Lisans')+'</button>'+'<button class="m" onclick="KIS.degistir()"><span>❄️</span>Kış Teması (aç/kapa)</button>'+'<button class="m" onclick="document.querySelectorAll(\'.axMenu\').forEach(x=>x.remove());KIS.karTopu()"><span>☃️</span>Kar Topu Atmaca</button>'+
- '<button class="m" onclick="document.querySelectorAll(\'.axMenu\').forEach(x=>x.remove())"><span>✖</span>'+((typeof state!=='undefined'&&state.aktifDil==='hk')?'關閉':'Kapat')+'</button>');};
+window.axMenuAc=function(){ac('<h2>☰ <b>AXIOX</b> Arena</h2><div class="alt">'+axTr('me')+'</div>'+
+ '<button class="m" onclick="document.querySelectorAll(\'.axMenu\').forEach(x=>x.remove());state.ekran=\'baslangic\';render();"><span>🏠</span>'+axTr('mn')+'</button>'+
+ '<button class="m" onclick="document.querySelectorAll(\'.axMenu\').forEach(x=>x.remove());state.ekran=\'ulke_sec\';render();"><span>🌍</span>'+axTr('ss')+'</button>'+
+ '<button class="m" onclick="document.getElementById(\'sesBtn\')&&document.getElementById(\'sesBtn\').click()"><span>🔊</span>'+axTr('ses')+'</button>'+
+ '<button class="m" onclick="axLisans()"><span>ℹ️</span>'+axTr('lis')+'</button>'+'<button class="m" onclick="KIS.degistir()"><span>❄️</span>'+axTr('kis')+'</button>'+'<button class="m" onclick="document.querySelectorAll(\'.axMenu\').forEach(x=>x.remove());KIS.karTopu()"><span>☃️</span>'+axTr('kt')+'</button>'+
+ '<button class="m" onclick="document.querySelectorAll(\'.axMenu\').forEach(x=>x.remove())"><span>✖</span>'+axTr('kap')+'</button>');};
 var b=document.createElement('button');b.id='axMenuBtn';b.textContent='☰';b.title='Menü';b.onclick=axMenuAc;document.body.appendChild(b);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')kapat();});})();
 </script>
@@ -706,7 +716,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')kapat();});}
 @media (min-width:560px) and (min-aspect-ratio:4/5) and (max-aspect-ratio:5/4),(min-width:560px) and (max-width:960px) and (min-aspect-ratio:2/3) and (max-aspect-ratio:3/2) and (pointer:coarse){#app{max-width:min(760px,96vw)!important;padding-top:60px!important}#app .list{grid-template-columns:repeat(2,1fr)!important}}
 @media (max-width:420px) and (max-height:520px){#app{padding:52px 8px 60px!important}#app .card,#app .konu-card{min-height:54px;padding:10px!important}#app .ux{width:36px;height:36px;font-size:20px}#app .soru{font-size:22px!important;padding:12px!important;margin:10px 0!important}#app .secenekler{grid-template-columns:1fr 1fr!important}#axMenuBtn{width:36px;height:36px;font-size:16px}}
 </style>
-<script>(function(){function g(){var e=document.getElementById('offRozet');if(!navigator.onLine){if(!e){e=document.createElement('div');e.id='offRozet';e.textContent=(typeof state!=='undefined'&&state.aktifDil==='hk')?'📴 離線模式':'📴 Çevrimdışı mod';e.style.cssText='position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:99999;background:#222;color:#ffd23f;border:1px solid #ffd23f;border-radius:20px;padding:4px 12px;font:12px sans-serif;pointer-events:none;opacity:.9';document.body.appendChild(e);}}else if(e)e.remove();}addEventListener('online',g);addEventListener('offline',g);addEventListener('load',g);})();</script>
+<script>(function(){function g(){var e=document.getElementById('offRozet');if(!navigator.onLine){if(!e){e=document.createElement('div');e.id='offRozet';e.textContent=axTr('off');e.style.cssText='position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:99999;background:#222;color:#ffd23f;border:1px solid #ffd23f;border-radius:20px;padding:4px 12px;font:12px sans-serif;pointer-events:none;opacity:.9';document.body.appendChild(e);}}else if(e)e.remove();}addEventListener('online',g);addEventListener('offline',g);addEventListener('load',g);})();</script>
 <script id="kisModul">window.KIS_OYUN="axiox";
 /* ❄️ KIŞ TEMASI + ☃️ KAR TOPU ATMACA (Catanadev ortak modül) */
 (function(){
@@ -748,7 +758,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')kapat();});}
   function oyun(){
     var w=Math.min(720,innerWidth-40),h=Math.round(w*0.6);
     var P=document.createElement('div');P.id='kisPanel';
-    P.innerHTML='<div class="k"><div class="ust"><span>☃️ KAR TOPU ATMACA</span><span id="kpS">Puan 0</span><span id="kpT">30</span><span>🏆 <b id="kpR">'+oku(LSB,0)+'</b></span></div><canvas width="'+w+'" height="'+h+'"></canvas><div style="font-size:12px;opacity:.8;margin-top:6px">Kardan adamlara ve penguenlere tıkla/dokun · altın hediye kutusu +5 · kediye atma −3</div><button id="kpY">↻ Yeniden</button><button id="kpK">✕ Kapat</button></div>';
+    P.innerHTML='<div class="k"><div class="ust"><span>☃️ '+axTr('KT')+'</span><span id="kpS">'+axTr('pu')+' 0</span><span id="kpT">30</span><span>🏆 <b id="kpR">'+oku(LSB,0)+'</b></span></div><canvas width="'+w+'" height="'+h+'"></canvas><div style="font-size:12px;opacity:.8;margin-top:6px">'+axTr('yar')+'</div><button id="kpY">'+axTr('yen')+'</button><button id="kpK">✕ '+axTr('kap')+'</button></div>';
     document.body.appendChild(P);
     var c=P.querySelector('canvas'),g=c.getContext('2d'),puan=0,sure=30,son=0,H=[],T=[],F=[],bitti=false,id=0,t0=performance.now();
     var sx=w/2,sy=h-10;
@@ -767,7 +777,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')kapat();});}
       T.forEach(function(b){g.fillStyle='#fff';g.beginPath();g.arc(b.x,b.y,5*(1-b.p*.4),0,6.3);g.fill();g.strokeStyle='#9fc9ee';g.stroke();});
       F.forEach(function(f){g.fillStyle=f.c;g.font='bold 16px system-ui';g.fillText(f.s,f.x,f.y-f.t);});
       g.fillStyle='#fff';g.beginPath();g.arc(sx,sy,7,0,6.3);g.fill();
-      if(bitti){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='bold 28px system-ui';g.textAlign='center';g.fillText('Süre bitti! Puan: '+puan,w/2,h/2);g.textAlign='left';}
+      if(bitti){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='bold 28px system-ui';g.textAlign='center';g.fillText(axTr('sb')+puan,w/2,h/2);g.textAlign='left';}
     }
     function adim(now){if(!document.body.contains(P))return;requestAnimationFrame(adim);
       if(!bitti){sure=Math.max(0,30-Math.floor((now-t0)/1000));P.querySelector('#kpT').textContent='⏱ '+sure;if(sure<=0){bitti=true;if(puan>+oku(LSB,0)){yaz(LSB,puan);P.querySelector('#kpR').textContent=puan;}}
@@ -776,7 +786,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')kapat();});}
       T.forEach(function(b){b.p+=0.08;b.x=b.x0+(b.tx-b.x0)*b.p;b.y=b.y0+(b.ty-b.y0)*b.p-Math.sin(b.p*Math.PI)*40;
         if(b.p>=1){b.bit=1;H.forEach(function(o){if(!o.ol&&Math.hypot(o.x-b.tx,o.y-b.ty)<o.r+8){o.ol=1;var d=o.t==='hediye'?5:o.t==='kedi'?-3:1;puan=Math.max(0,puan+d);F.push({x:o.x,y:o.y,t:0,s:(d>0?'+':'')+d,c:d>0?'#ffd23f':'#ff6b6b'});}});}});
       T=T.filter(function(b){return !b.bit;});F.forEach(function(f){f.t++;});F=F.filter(function(f){return f.t<30;});
-      P.querySelector('#kpS').textContent='Puan '+puan;ciz();}
+      P.querySelector('#kpS').textContent=axTr('pu')+' '+puan;ciz();}
     c.addEventListener('pointerdown',function(e){if(bitti)return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)*w/r.width,y=(e.clientY-r.top)*h/r.height;T.push({x0:sx,y0:sy,tx:x,ty:y,p:0,x:sx,y:sy});});
     P.querySelector('#kpK').onclick=function(){P.remove();};
     P.querySelector('#kpY').onclick=function(){P.remove();oyun();};
@@ -858,7 +868,7 @@ window.axDeneme=function(){var u=ulkeGerek();if(!u)return;var S=soruSeti(u,20,nu
 window.axDuello=function(){var u=ulkeGerek();if(!u)return;
  panel('<h2>🤝 '+T('due')+'</h2><div class="a">'+T('dueA')+'</div><button onclick="axDuelloBasla()">'+T('yeni')+'</button><div style="margin-top:14px"><input id="axKod" placeholder="'+T('kod')+' (AX-…)" style="margin-bottom:6px"><input id="axSkr" inputmode="numeric" placeholder="'+T('skr')+'"><button onclick="axDuelloBasla(document.getElementById(\'axKod\').value,document.getElementById(\'axSkr\').value)">'+T('kat')+'</button></div>'+kb());};
 window.axDuelloBasla=function(kod,rakip){var u=ulke();if(!u)return;var seed;
- if(kod){var m=String(kod).toUpperCase().match(/AX-([A-Z]{2})-(\d{3,6})/);if(!m)return;seed=+m[2];var uk={TR:'tr',RU:'ru',UA:'ua',GE:'ge'}[m[1]];if(uk&&uk!==u.kod){try{var U=ULKELER.find(function(x){return x.kod===uk;});if(U){state.secilenUlke=U;u=U;}}catch(e){}}}
+ if(kod){var m=String(kod).toUpperCase().match(/AX-([A-Z]{2})-(\d{3,6})/);if(!m)return;seed=+m[2];var uk={TR:'tr',RU:'ru',UA:'ua',GE:'ge',HK:'hk'}[m[1]];if(uk&&uk!==u.kod){try{var U=ULKELER.find(function(x){return x.kod===uk;});if(U){state.secilenUlke=U;u=U;}}catch(e){}}}
  else seed=100000+Math.floor(Math.random()*899999);
  var KOD='AX-'+u.kod.toUpperCase()+'-'+seed;var S=soruSeti(u,10,seed);
  panel('<h2>🤝 '+T('due')+'</h2><div class="a">'+T('kodVer')+'</div><div class="q" style="font-size:26px;letter-spacing:2px">'+KOD+'</div><button id="axDB">'+T('bas')+'</button>'+kb()).querySelector('#axDB').onclick=function(){
