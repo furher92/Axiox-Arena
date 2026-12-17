@@ -15,6 +15,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="logo.png">
 <style>
+  html:not(.dbg) #cdBugBtn, html:not(.dbg) #splashDebugBtn, html:not(.dbg) #dbgPanel{display:none !important;}
   :root{
     --bg:#121212; --surface:#1e1e1e; --surface-variant:#2a2a2a;
     --primary:#E30A17; --primary-container:#3a0a0d;
@@ -107,6 +108,7 @@ body.cadilar #cadilarDekor{display:block;}
 #app{position:relative;z-index:1;}
 .tema-btn{position:fixed;top:10px;right:10px;z-index:5;background:var(--surface-variant);color:#fff;border:none;border-radius:16px;padding:6px 10px;font-size:16px;cursor:pointer;}
 </style>
+<script>try{if(/[?&]debug=1/.test(location.search))document.documentElement.classList.add('dbg');}catch(_){}</script>
 </head>
 <body>
 <div id="cadilarDekor"><span style="top:6%;left:6%">🎃</span><span style="top:18%;right:8%">🦇</span><span style="bottom:12%;left:10%">👻</span><span style="bottom:20%;right:12%">🎃</span><span style="top:48%;left:3%">🕸️</span></div>
