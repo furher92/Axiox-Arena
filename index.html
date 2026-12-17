@@ -2,9 +2,9 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>AXIOX Arena</title>
-<meta name="description" content="AXIOX Arena — sınavı yarışa çevir. TYT-AYT, ЕГЭ, НМТ ve Gürcistan sınavları için matematik pratiği. 4 dil (TR/RU/UK/KA).">
+<meta name="description" content="AXIOX Arena — sınavı yarışa çevir. TYT-AYT, ЕГЭ, НМТ ve Gürcistan sınavları için matematik pratiği. 5 dil (TR/EN/RU/UK/KA).">
 <meta name="theme-color" content="#121212">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="axiox_icon_192.png">
@@ -21,7 +21,8 @@
     --text:#f0f0f0; --text-dim:#aaaaaa;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  html, body{max-width:100%; overflow-x:hidden;}
+  html, body{max-width:100%; overflow-x:hidden; overscroll-behavior:none; touch-action:pan-y; -webkit-text-size-adjust:100%; text-size-adjust:100%;}
+  html{width:100%;} body{width:100%; position:relative;}
   body{
     background:var(--bg); color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
@@ -112,7 +113,7 @@ body.cadilar #cadilarDekor{display:block;}
 <button class="tema-btn" id="temaBtn" title="Cadılar Bayramı teması">🎃</button>
 <div id="app"></div>
 
-<script>window.axTr=function(k){var L={mn:["Ana Menü", "Главное меню", "Головне меню", "მთავარი მენიუ"],ss:["Sınav Sistemi Seç", "Выбрать экзамен", "Обрати іспит", "გამოცდის არჩევა"],me:["Menü", "Меню", "Меню", "მენიუ"],ses:["Ses Aç / Kapat", "Звук вкл/выкл", "Звук увімк/вимк", "ხმა ჩართ./გამორთ."],lis:["Hakkında & Lisans", "О программе и лицензия", "Про програму та ліцензія", "შესახებ და ლიცენზია"],kap:["Kapat", "Закрыть", "Закрити", "დახურვა"],off:["📴 Çevrimdışı mod", "📴 Офлайн-режим", "📴 Офлайн-режим", "📴 ოფლაინ რეჟიმი"],kis:["Kış Teması (aç/kapa)", "Зимняя тема (вкл/выкл)", "Зимова тема (увімк/вимк)", "ზამთრის თემა (ჩართ./გამორთ.)"],kt:["Kar Topu Atmaca", "Снежки", "Сніжки", "თოვლის გუნდები"],KT:["KAR TOPU ATMACA", "СНЕЖКИ", "СНІЖКИ", "თოვლის გუნდები"],pu:["Puan", "Очки", "Очки", "ქულა"],yar:["Kardan adamlara ve penguenlere tıkla/dokun · altın hediye kutusu +5 · kediye atma −3", "Жми на снеговиков и пингвинов · золотой подарок +5 · в кота не бросай −3", "Тисни на сніговиків і пінгвінів · золотий подарунок +5 · у кота не кидай −3", "დააჭირე თოვლის კაცებს და პინგვინებს · ოქროს საჩუქარი +5 · კატას ნუ ესვრი −3"],yen:["↻ Yeniden", "↻ Заново", "↻ Знову", "↻ თავიდან"],sb:["Süre bitti! Puan: ", "Время вышло! Очки: ", "Час вийшов! Очки: ", "დრო ამოიწურა! ქულა: "],su:["Süre", "Время", "Час", "დრო"]};var i={tr:0,ru:1,uk:2,ka:3}[(typeof state!=='undefined'&&state.aktifDil)||'tr']||0;return (L[k]||[k])[i]||(L[k]||[k])[0];};
+<script>window.axTr=function(k){var L={mn:["Ana Menü", "Главное меню", "Головне меню", "მთავარი მენიუ", "Main Menu"],ss:["Sınav Sistemi Seç", "Выбрать экзамен", "Обрати іспит", "გამოცდის არჩევა", "Choose Exam System"],me:["Menü", "Меню", "Меню", "მენიუ", "Menu"],ses:["Ses Aç / Kapat", "Звук вкл/выкл", "Звук увімк/вимк", "ხმა ჩართ./გამორთ.", "Sound On / Off"],lis:["Hakkında & Lisans", "О программе и лицензия", "Про програму та ліцензія", "შესახებ და ლიცენზია", "About & License"],kap:["Kapat", "Закрыть", "Закрити", "დახურვა", "Close"],off:["📴 Çevrimdışı mod", "📴 Офлайн-режим", "📴 Офлайн-режим", "📴 ოფლაინ რეჟიმი", "📴 Offline mode"],kis:["Kış Teması (aç/kapa)", "Зимняя тема (вкл/выкл)", "Зимова тема (увімк/вимк)", "ზამთრის თემა (ჩართ./გამორთ.)", "Winter Theme (on/off)"],kt:["Kar Topu Atmaca", "Снежки", "Сніжки", "თოვლის გუნდები", "Snowball Throw"],KT:["KAR TOPU ATMACA", "СНЕЖКИ", "СНІЖКИ", "თოვლის გუნდები", "SNOWBALL THROW"],pu:["Puan", "Очки", "Очки", "ქულა", "Score"],yar:["Kardan adamlara ve penguenlere tıkla/dokun · altın hediye kutusu +5 · kediye atma −3", "Жми на снеговиков и пингвинов · золотой подарок +5 · в кота не бросай −3", "Тисни на сніговиків і пінгвінів · золотий подарунок +5 · у кота не кидай −3", "დააჭირე თოვლის კაცებს და პინგვინებს · ოქროს საჩუქარი +5 · კატას ნუ ესვრი −3", "Tap the snowmen and penguins · golden gift box +5 · don't hit the cat −3"],yen:["↻ Yeniden", "↻ Заново", "↻ Знову", "↻ თავიდან", "↻ Again"],sb:["Süre bitti! Puan: ", "Время вышло! Очки: ", "Час вийшов! Очки: ", "დრო ამოიწურა! ქულა: ", "Time's up! Score: "],su:["Süre", "Время", "Час", "დრო", "Time"]};var i={tr:0,ru:1,uk:2,ka:3,en:4}[(typeof state!=='undefined'&&state.aktifDil)||'tr']||0;return (L[k]||[k])[i]||(L[k]||[k])[0];};
 
 // ═══════════════════════════════════════════════
 // AXIOX Arena — HTML5 versiyonu
@@ -122,48 +123,49 @@ body.cadilar #cadilarDekor{display:block;}
 // ═══════════════════════════════════════════════
 
 // ---- LanguageManager.kt karşılığı ----
-const DILLER = { TR: "tr", RU: "ru", UK: "uk", KA: "ka" };
+const DILLER = { TR: "tr", RU: "ru", UK: "uk", KA: "ka", EN: "en" };
 
-function metin(tr, ru, uk, ka) {
-  return { tr, ru, uk, ka };
+function metin(tr, ru, uk, ka, en) {
+  return { tr, ru, uk, ka, en };
 }
 function al(m, dil) {
   const secilen = m[dil];
   if (secilen && secilen.trim() !== "") return secilen;
-  return [m.tr, m.ru, m.uk, m.ka].find(v => v && v.trim() !== "") || "";
+  return [m.en, m.tr, m.ru, m.uk, m.ka].find(v => v && v.trim() !== "") || "";
 }
 
 const METINLER = {
   appAdi: metin("AXIOX Arena", "AXIOX Arena", "AXIOX Arena", "AXIOX Arena", "AXIOX Arena"),
-  baslaBtn: metin("BAŞLA", "НАЧАТЬ", "ПОЧАТИ", "დაწყება"),
-  slogan: metin("Sınavı yarışa çevir", "Преврати экзамен в соревнование", "Перетвори іспит на змагання", "აქციე გამოცდა შეჯიბრად"),
-  ulkeSec: metin("Sınav Sistemini Seç", "Выбери Систему Экзаменов", "Вибери Систему Іспитів", "აირჩიე საგამოცდო სისტემა"),
-  konuSec: metin("Konu Seç", "Выбери Предмет", "Вибери Предмет", "აირჩიე საგანი"),
+  baslaBtn: metin("BAŞLA", "НАЧАТЬ", "ПОЧАТИ", "დაწყება", "START"),
+  slogan: metin("Sınavı yarışa çevir", "Преврати экзамен в соревнование", "Перетвори іспит на змагання", "აქციე გამოცდა შეჯიბრად", "Turn your exam into a race"),
+  ulkeSec: metin("Sınav Sistemini Seç", "Выбери Систему Экзаменов", "Вибери Систему Іспитів", "აირჩიე საგამოცდო სისტემა", "Choose Exam System"),
+  konuSec: metin("Konu Seç", "Выбери Предмет", "Вибери Предмет", "აირჩიე საგანი", "Choose Subject"),
   yakindaGeliyor: metin(
     "🚧 Bu konu için içerik hazırlanıyor",
     "🚧 Контент для этого предмета готовится",
     "🚧 Контент для цього предмета готується",
-    "🚧 ამ საგნისთვის კონტენტი მზადდება"
+    "🚧 ამ საგნისთვის კონტენტი მზადდება",
+    "🚧 Content for this subject is in preparation"
   ),
-  cevaplaBtn: metin("CEVAPLA", "ОТВЕТИТЬ", "ВІДПОВІСТИ", "პასუხი"),
-  dogru: metin("✅ Doğru!", "✅ Правильно!", "✅ Правильно!", "✅ სწორია!"),
-  yanlis: metin("❌ Yanlış!", "❌ Неправильно!", "❌ Неправильно!", "❌ არასწორია!"),
-  puan: metin("Puan:", "Очки:", "Очки:", "ქულა:"),
-  geri: metin("← Geri", "← Назад", "← Назад", "← უკან"),
-  zorunluEtiket: metin("Zorunlu", "Обязательно", "Обов'язково", "სავალდებულო")
+  cevaplaBtn: metin("CEVAPLA", "ОТВЕТИТЬ", "ВІДПОВІСТИ", "პასუხი", "ANSWER"),
+  dogru: metin("✅ Doğru!", "✅ Правильно!", "✅ Правильно!", "✅ სწორია!", "✅ Correct!"),
+  yanlis: metin("❌ Yanlış!", "❌ Неправильно!", "❌ Неправильно!", "❌ არასწორია!", "❌ Wrong!"),
+  puan: metin("Puan:", "Очки:", "Очки:", "ქულა:", "Score:"),
+  geri: metin("← Geri", "← Назад", "← Назад", "← უკან", "← Back"),
+  zorunluEtiket: metin("Zorunlu", "Обязательно", "Обов'язково", "სავალდებულო", "Required")
 };
 
 // ---- SinavYapisi.kt karşılığı ----
 const ULKELER = [
-  { kod: "tr", gorunenAd: "Türkiye", sinavAdi: "TYT-AYT (YKS)", dil: DILLER.TR },
-  { kod: "ru", gorunenAd: "Rusya", sinavAdi: "ЕГЭ", dil: DILLER.RU },
-  { kod: "ua", gorunenAd: "Ukrayna", sinavAdi: "НМТ", dil: DILLER.UK },
-  { kod: "ge", gorunenAd: "Gürcistan", sinavAdi: "ერთიანი ეროვნული გამოცდები", dil: DILLER.KA }
+  { kod: "tr", gorunenAd: "Türkiye", gorunenAdEn: "Türkiye", sinavAdi: "TYT-AYT (YKS)", dil: DILLER.TR },
+  { kod: "ru", gorunenAd: "Rusya", gorunenAdEn: "Russia", sinavAdi: "ЕГЭ", dil: DILLER.RU },
+  { kod: "ua", gorunenAd: "Ukrayna", gorunenAdEn: "Ukraine", sinavAdi: "НМТ", dil: DILLER.UK },
+  { kod: "ge", gorunenAd: "Gürcistan", gorunenAdEn: "Georgia", sinavAdi: "ერთიანი ეროვნული გამოცდები", dil: DILLER.KA }
 ];
 
 const KONULAR = {
   tr: [
-    { id: "tyt_matematik", ad: metin("TYT Matematik", "Математика TYT (Турция)", "Математика TYT (Туреччина)", "მათემატიკა TYT (თურქეთი)"), zorunlu: true, calisir: true },
+    { id: "tyt_matematik", ad: metin("TYT Matematik", "Математика TYT (Турция)", "Математика TYT (Туреччина)", "მათემატიკა TYT (თურქეთი)", "TYT Mathematics"), zorunlu: true, calisir: true },
     { id: "tyt_turkce", ad: metin("TYT Türkçe", "", "", ""), zorunlu: true, calisir: true },
     { id: "ayt_matematik", ad: metin("AYT Matematik (11-12. sınıf)", "", "", ""), zorunlu: false, calisir: true },
     { id: "ayt_fizik", ad: metin("AYT Fizik (Vektörler, Elektrik-Manyetizma, Modern Fizik)", "", "", ""), zorunlu: false, calisir: true },
@@ -215,7 +217,7 @@ function ileriMatematikSorusuUret() {
 }
 
 function soruUret(konuId) {
-  const fen = fenSoruUret(konuId, state.aktifDil);
+  const fen = fenSoruUret(konuId, state.aktifDil === "en" && state.secilenUlke ? state.secilenUlke.dil : state.aktifDil);
   if (fen) return fen;
   return konuId.includes("ayt_matematik") ? ileriMatematikSorusuUret() : temelMatematikSorusuUret();
 }
@@ -360,7 +362,7 @@ function render() {
 
 // ---- BAŞLA ekranı (ArkTS v2 Index.ets ile aynı) ----
 
-const DIL_ETIKET = [["tr","TR"],["ru","RU"],["uk","UA"],["ka","GE"]];
+const DIL_ETIKET = [["tr","TR"],["en","EN"],["ru","RU"],["uk","UA"],["ka","GE"]];
 function renderBaslangic() {
   const dil = state.aktifDil;
   app.innerHTML = `
@@ -388,10 +390,10 @@ function renderUlkeSec() {
   ULKELER.forEach(ulke => {
     const btn = document.createElement("button");
     btn.className = "card";
-    btn.innerHTML = `<span class="ux">${({TR:"🎓",RU:"📘",UA:"📗",GE:"📙"})[ulke.kod.toUpperCase()]||"🎓"}</span><div><div class="ad">${ulke.gorunenAd}</div><div class="sinav">${ulke.sinavAdi}</div></div><span class="ok">›</span>`;
+    btn.innerHTML = `<span class="ux">${({TR:"🎓",RU:"📘",UA:"📗",GE:"📙"})[ulke.kod.toUpperCase()]||"🎓"}</span><div><div class="ad">${state.aktifDil==="en"?(ulke.gorunenAdEn||ulke.gorunenAd):ulke.gorunenAd}</div><div class="sinav">${ulke.sinavAdi}</div></div><span class="ok">›</span>`;
     btn.onclick = () => {
       state.secilenUlke = ulke;
-      state.aktifDil = ulke.dil;
+      if (state.aktifDil !== "en") state.aktifDil = ulke.dil;
       state.ekran = "konu_sec";
       render();
     };
@@ -409,7 +411,7 @@ function renderKonuSec() {
   const ulke = state.secilenUlke;
   const konular = KONULAR[ulke.kod];
   app.innerHTML = `
-    <h1 style="font-size:22px">${ulke.gorunenAd}</h1>
+    <h1 style="font-size:22px">${state.aktifDil==="en"?(ulke.gorunenAdEn||ulke.gorunenAd):ulke.gorunenAd}</h1>
     <div class="subtitle">${ulke.sinavAdi}</div>
     <div class="list" id="konu-list"></div>
   `;
@@ -549,7 +551,7 @@ const sesDogru=()=>{ton(659,0,0.12,"triangle",0.14);ton(988,0.09,0.18,"triangle"
 const sesYanlis=()=>{ton(220,0,0.18,"sawtooth",0.08);ton(165,0.12,0.25,"sawtooth",0.08);};
 const sesBitti=()=>{[523,659,784,1047].forEach((f,i)=>ton(f,i*0.12,0.25,"triangle",0.12));};
 document.addEventListener("click",e=>{if(e.target.closest("button")&&!e.target.closest("#sesBtn"))sesTik();},true);
-(function(){const b=document.createElement("button");b.id="sesBtn";b.title="Ses";b.style.cssText="position:fixed;left:14px;bottom:14px;z-index:9999;width:42px;height:42px;border-radius:50%;border:2px solid #e10a17;background:#141414;color:#fff;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.5)";
+(function(){const b=document.createElement("button");b.id="sesBtn";b.title="Ses";b.style.cssText="position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;width:42px;height:42px;border-radius:50%;border:2px solid #e10a17;background:#141414;color:#fff;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.5)";
  const yaz=()=>{b.textContent=SES.acik?"🔊":"🔇";};yaz();b.onclick=()=>{SES.acik=!SES.acik;if(!SES.acik)axMuzikDur();else axMuzikBasla();try{localStorage.setItem("ax_ses",SES.acik?"1":"0");}catch(e){}yaz();if(SES.acik)sesDogru();};document.body.appendChild(b);})();
 const AX_MUZIK = [
     // Parça 1: Kristal/buz temalı arpej (❄️ kış)
@@ -595,7 +597,7 @@ function axSureYaz(){const e=document.getElementById('axSure');if(e){e.textConte
 function axSureKontrol(){const q=state.ekran==='quiz'&&state.secilenKonu&&state.secilenKonu.calisir&&!state.oyunBitti;
  axMuzikBasla();
  if(!q){axSureDur();return;}
- if(AXS.soru!==state.soru){AXS.soru=state.soru;AXS.kalan=AX_SURE;clearInterval(AXS.iv);AXS.iv=setInterval(()=>{AXS.kalan--;axSureYaz();if(AXS.kalan<=0){axSureDur();const c=state.soru.cevap;cevapKontrol(false);state.mesaj='⏰ '+({tr:'Süre doldu!',ru:'Время вышло!',uk:'Час вийшов!',ka:'დრო ამოიწურა!'}[state.aktifDil]||'Süre doldu!')+' ('+c+')';render();}},1000);}
+ if(AXS.soru!==state.soru){AXS.soru=state.soru;AXS.kalan=AX_SURE;clearInterval(AXS.iv);AXS.iv=setInterval(()=>{AXS.kalan--;axSureYaz();if(AXS.kalan<=0){axSureDur();const c=state.soru.cevap;cevapKontrol(false);state.mesaj='⏰ '+({tr:'Süre doldu!',ru:'Время вышло!',uk:'Час вийшов!',ka:'დრო ამოიწურა!',en:'Time\'s up!'}[state.aktifDil]||'Süre doldu!')+' ('+c+')';render();}},1000);}
  axSureYaz();}
 const _axRender=render;render=function(){_axRender();try{axSureKontrol();}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)axMuzikDur();else axMuzikBasla();});
@@ -676,7 +678,7 @@ body{background:radial-gradient(ellipse at 50% -10%,#3a0a10 0%,#120a0e 45%,#0707
 <script>
 (function(){function kapat(){document.querySelectorAll('.axMenu').forEach(function(x){x.remove();});}
 function ac(h){kapat();var d=document.createElement('div');d.className='axMenu';d.innerHTML='<div class="k">'+h+'</div>';d.onclick=function(e){if(e.target===d)kapat();};document.body.appendChild(d);}
-window.axLisans=function(){ac('<h2>ℹ️ Hakkında & <b>Lisans</b></h2><div class="alt">AXIOX Arena · Web 1.2.1</div><div class="lis"><b>© 2026 Catanadev · Furkan Çatanaoğlu.</b> Tüm hakları saklıdır.<br><br>⚔️ AXIOX Arena bağımsız bir sınav hazırlık oyunudur. Sınav adları (TYT-AYT, ЕГЭ, НМТ, Gürcistan ulusal sınavları) yalnızca konu kapsamını belirtmek içindir; ÖSYM ya da diğer ülkelerin resmî kurumlarıyla hiçbir bağı yoktur.<br><br>🧮 Sorular oyun içinde kodla üretilir. 🎨 İkon ve çizimler Catanadev\'indir. 🔊 Sesler kodla üretilir (kayıtlı ses dosyası yok).<br><br>🔒 Hesap yok, kişisel veri toplanmaz; her şey bu cihazda kalır.<br><br>İzinsiz kopyalanması, satılması ve dağıtılması yasaktır.</div><button class="m" onclick="axMenuAc()"><span>←</span>Geri</button>');};
+window.axLisans=function(){if(typeof state!=='undefined'&&state.aktifDil==='en'){ac('<h2>ℹ️ About & <b>License</b></h2><div class="alt">AXIOX Arena · Web 1.2.1</div><div class="lis"><b>© 2026 Catanadev · Furkan Çatanaoğlu.</b> All rights reserved.<br><br>⚔️ AXIOX Arena is an independent exam-practice game. Exam names (TYT-AYT, ЕГЭ, НМТ, Georgian national exams) only describe the topic scope; it has no affiliation with ÖSYM or any other country\'s official bodies.<br><br>🧮 Questions are generated in code. 🎨 Icons and artwork belong to Catanadev. 🔊 Sounds are generated in code (no recorded audio files).<br><br>🔒 No account, no personal data collected; everything stays on this device.<br><br>Copying, selling or distributing without permission is prohibited.</div><button class="m" onclick="axMenuAc()"><span>←</span>Back</button>');return;}ac('<h2>ℹ️ Hakkında & <b>Lisans</b></h2><div class="alt">AXIOX Arena · Web 1.2.1</div><div class="lis"><b>© 2026 Catanadev · Furkan Çatanaoğlu.</b> Tüm hakları saklıdır.<br><br>⚔️ AXIOX Arena bağımsız bir sınav hazırlık oyunudur. Sınav adları (TYT-AYT, ЕГЭ, НМТ, Gürcistan ulusal sınavları) yalnızca konu kapsamını belirtmek içindir; ÖSYM ya da diğer ülkelerin resmî kurumlarıyla hiçbir bağı yoktur.<br><br>🧮 Sorular oyun içinde kodla üretilir. 🎨 İkon ve çizimler Catanadev\'indir. 🔊 Sesler kodla üretilir (kayıtlı ses dosyası yok).<br><br>🔒 Hesap yok, kişisel veri toplanmaz; her şey bu cihazda kalır.<br><br>İzinsiz kopyalanması, satılması ve dağıtılması yasaktır.</div><button class="m" onclick="axMenuAc()"><span>←</span>Geri</button>');};
 window.axMenuAc=function(){ac('<h2>☰ <b>AXIOX</b> Arena</h2><div class="alt">'+axTr('me')+'</div>'+
  '<button class="m" onclick="document.querySelectorAll(\'.axMenu\').forEach(x=>x.remove());state.ekran=\'baslangic\';render();"><span>🏠</span>'+axTr('mn')+'</button>'+
  '<button class="m" onclick="document.querySelectorAll(\'.axMenu\').forEach(x=>x.remove());state.ekran=\'ulke_sec\';render();"><span>🌍</span>'+axTr('ss')+'</button>'+
@@ -785,6 +787,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')kapat();});}
 (function(){
 var D=function(){try{return state.aktifDil||'tr';}catch(e){return 'tr';}};
 var M={
+en:{den:'Mock Exam',denA:'20 questions · 15 minutes · all subjects',gs:'Until exam',gun:'days',tah:'estimated',ilr:'Progress',ilrA:'Your correct rate by subject',due:'Duel a Friend',dueA:'Solve the same 10 questions — who does better?',yeni:'Start new duel',kat:'Join with code',kod:'Duel code',skr:'Friend\'s score (optional)',bas:'Start',soru:'Question',cev:'Answer',gon:'Answer',bitti:'Done!',net:'Net',dgr:'Correct',ynl:'Wrong',bos:'Blank',sure:'Time',pay:'📤 Share',kap:'Close',kaz:'🏆 You won!',kyb:'😅 Your friend won',ber:'🤝 Draw',hic:'No data yet — solve some questions!',ulke:'Choose an exam system first',sec:'Choose exam system',bos2:'Skip',kodVer:'Send this code to your friend:',ozel:'⚔️ Arena'},
 tr:{den:'Deneme Sınavı',denA:'20 soru · 15 dakika · tüm dersler',gs:'Sınava kalan',gun:'gün',tah:'tahmini',ilr:'İlerleme',ilrA:'Ders ders doğru oranın',due:'Arkadaşla Düello',dueA:'Aynı 10 soruyu çözün, kim daha iyi?',yeni:'Yeni düello başlat',kat:'Koda katıl',kod:'Düello kodu',skr:'Arkadaşının skoru (isteğe bağlı)',bas:'Başla',soru:'Soru',cev:'Cevap',gon:'Cevapla',bitti:'Bitti!',net:'Net',dgr:'Doğru',ynl:'Yanlış',bos:'Boş',sure:'Süre',pay:'📤 Paylaş',kap:'Kapat',kaz:'🏆 Kazandın!',kyb:'😅 Arkadaşın kazandı',ber:'🤝 Berabere',hic:'Henüz veri yok — biraz soru çöz!',ulke:'Önce bir sınav sistemi seç',sec:'Sınav sistemini seç',bos2:'Boş bırak',kodVer:'Bu kodu arkadaşına gönder:',ozel:'⚔️ Arena'},
 ru:{den:'Пробный экзамен',denA:'20 вопросов · 15 минут · все предметы',gs:'До экзамена',gun:'дн.',tah:'ориентировочно',ilr:'Прогресс',ilrA:'Доля верных ответов по предметам',due:'Дуэль с другом',dueA:'Решите одни и те же 10 вопросов — кто лучше?',yeni:'Новая дуэль',kat:'Войти по коду',kod:'Код дуэли',skr:'Счёт друга (необязательно)',bas:'Начать',soru:'Вопрос',cev:'Ответ',gon:'Ответить',bitti:'Готово!',net:'Итог',dgr:'Верно',ynl:'Неверно',bos:'Пропущено',sure:'Время',pay:'📤 Поделиться',kap:'Закрыть',kaz:'🏆 Ты победил!',kyb:'😅 Победил друг',ber:'🤝 Ничья',hic:'Данных пока нет — реши несколько вопросов!',ulke:'Сначала выбери систему экзаменов',sec:'Выбери систему экзаменов',bos2:'Пропустить',kodVer:'Отправь этот код другу:',ozel:'⚔️ Арена'},
 uk:{den:'Пробний іспит',denA:'20 питань · 15 хвилин · усі предмети',gs:'До іспиту',gun:'дн.',tah:'орієнтовно',ilr:'Прогрес',ilrA:'Частка правильних відповідей за предметами',due:'Дуель з другом',dueA:'Розв’яжіть ті самі 10 питань — хто краще?',yeni:'Нова дуель',kat:'Увійти за кодом',kod:'Код дуелі',skr:'Рахунок друга (необов’язково)',bas:'Почати',soru:'Питання',cev:'Відповідь',gon:'Відповісти',bitti:'Готово!',net:'Підсумок',dgr:'Правильно',ynl:'Неправильно',bos:'Пропущено',sure:'Час',pay:'📤 Поділитися',kap:'Закрити',kaz:'🏆 Ти переміг!',kyb:'😅 Переміг друг',ber:'🤝 Нічия',hic:'Даних поки немає — розв’яжи кілька питань!',ulke:'Спочатку обери систему іспитів',sec:'Обери систему іспитів',bos2:'Пропустити',kodVer:'Надішли цей код другові:',ozel:'⚔️ Арена'},
@@ -859,7 +862,8 @@ window.axDuelloBasla=function(kod,rakip){var u=ulke();if(!u)return;var seed;
    panel('<h2>🤝 '+T('bitti')+'</h2><div class="q">'+dg+'/10</div><div class="q" style="font-size:18px">'+R.map(function(x){return x?'🟩':'🟥';}).join('')+'</div>'+son+'<div class="a">'+T('kodVer')+' <b>'+KOD+'</b></div><button onclick="axDuePaylas()">'+T('pay')+'</button>'+kb());});};};
 window.axDuePaylas=function(){var t=window._axDueTxt||'';try{if(navigator.share){navigator.share({text:t});return;}}catch(e){}try{navigator.clipboard.writeText(t);}catch(e){}alert(t);};
 /* 11 Ara 2026: 📕 HATA DEFTERİ + 🔥 GÜNÜN 5 SORUSU */
-var N={tr:{hd:'Hata Defteri',hdA:'Yanlış yaptığın sorular burada birikir. Tekrar çöz, doğru yaptıkların defterden silinir.',hdBos:'Defterin boş — harika! 🎉',coz:'🔁 Tekrar çöz',temiz:'🗑️ Defteri temizle',sil:'defterden silindi',kaldi:'defterde kaldı',gs:'Günün 5 Sorusu',gsA:'Herkese aynı 5 soru · günde 1 kez · seriyi bozma!',gsYap:'Bugün çözdün ✔ Yarın yeni sorular.',seri:'Seri',en:'En iyi',gun:'gün'},
+var N={en:{hd:'Mistake Notebook',hdA:'Questions you got wrong collect here. Solve them again — correct ones are removed.',hdBos:'Your notebook is empty — great! 🎉',coz:'🔁 Solve again',temiz:'🗑️ Clear notebook',sil:'removed from notebook',kaldi:'left in notebook',gs:'Daily 5 Questions',gsA:'Same 5 questions for everyone · once a day · keep your streak!',gsYap:'Solved today ✔ New questions tomorrow.',seri:'Streak',en:'Best',gun:'days'},
+ tr:{hd:'Hata Defteri',hdA:'Yanlış yaptığın sorular burada birikir. Tekrar çöz, doğru yaptıkların defterden silinir.',hdBos:'Defterin boş — harika! 🎉',coz:'🔁 Tekrar çöz',temiz:'🗑️ Defteri temizle',sil:'defterden silindi',kaldi:'defterde kaldı',gs:'Günün 5 Sorusu',gsA:'Herkese aynı 5 soru · günde 1 kez · seriyi bozma!',gsYap:'Bugün çözdün ✔ Yarın yeni sorular.',seri:'Seri',en:'En iyi',gun:'gün'},
  ru:{hd:'Тетрадь ошибок',hdA:'Здесь собираются задания с ошибками. Реши заново — верные удаляются.',hdBos:'Тетрадь пуста — отлично! 🎉',coz:'🔁 Решить снова',temiz:'🗑️ Очистить',sil:'удалено',kaldi:'осталось',gs:'5 задач дня',gsA:'Одни и те же 5 задач для всех · раз в день · не прерывай серию!',gsYap:'Сегодня решено ✔ Завтра новые задачи.',seri:'Серия',en:'Рекорд',gun:'дн.'},
  uk:{hd:'Зошит помилок',hdA:'Тут збираються завдання з помилками. Розв’яжи знову — правильні видаляються.',hdBos:'Зошит порожній — чудово! 🎉',coz:'🔁 Розв’язати знову',temiz:'🗑️ Очистити',sil:'видалено',kaldi:'залишилось',gs:'5 завдань дня',gsA:'Однакові 5 завдань для всіх · раз на день · не переривай серію!',gsYap:'Сьогодні розв’язано ✔ Завтра нові завдання.',seri:'Серія',en:'Рекорд',gun:'дн.'},
  ka:{hd:'შეცდომების რვეული',hdA:'აქ გროვდება შეცდომით ამოხსნილი ამოცანები. ამოხსენი თავიდან — სწორები იშლება.',hdBos:'რვეული ცარიელია — შესანიშნავია! 🎉',coz:'🔁 თავიდან ამოხსნა',temiz:'🗑️ გასუფთავება',sil:'წაიშალა',kaldi:'დარჩა',gs:'დღის 5 ამოცანა',gsA:'ყველასთვის ერთი და იგივე 5 ამოცანა · დღეში ერთხელ · ნუ გაწყვეტ სერიას!',gsYap:'დღეს ამოხსნილია ✔ ხვალ ახალი ამოცანები.',seri:'სერია',en:'რეკორდი',gun:'დღე'}};
