@@ -206,6 +206,14 @@ const METINLER = {
 };
 
 // ---- SinavYapisi.kt karşılığı ----
+const ULKE_ADLARI = {
+  tr: { tr:"Türkiye", en:"Türkiye", ru:"Турция", uk:"Туреччина", ka:"თურქეთი" },
+  ru: { tr:"Rusya", en:"Russia", ru:"Россия", uk:"Росія", ka:"რუსეთი" },
+  ua: { tr:"Ukrayna", en:"Ukraine", ru:"Украина", uk:"Україна", ka:"უკრაინა" },
+  ge: { tr:"Gürcistan", en:"Georgia", ru:"Грузия", uk:"Грузія", ka:"საქართველო" },
+  hk: { tr:"Hong Kong · Beta", en:"Hong Kong · Beta", ru:"Гонконг · бета", uk:"Гонконг · бета", ka:"ჰონგკონგი · ბეტა" }
+};
+function ulkeAdi(u) { if (state.aktifDil === "hk") return ULKE_AD_HK[u.kod] || u.gorunenAd; return (ULKE_ADLARI[u.kod] || {})[state.aktifDil] || u.gorunenAd; }
 const ULKELER = [
   { kod: "tr", gorunenAd: "Türkiye", gorunenAdEn: "Türkiye", sinavAdi: "TYT-AYT (YKS)", sinavHK: "大學入學考試 TYT-AYT (YKS)", dil: DILLER.TR },
   { kod: "ru", gorunenAd: "Rusya", gorunenAdEn: "Russia", sinavAdi: "ЕГЭ", sinavHK: "國家統一考試 (ЕГЭ)", dil: DILLER.RU },
@@ -218,39 +226,39 @@ const KONULAR = {
   hk: [
     { id: "dse_matematik", ad: metin("HKDSE Matematik (Zorunlu) · Beta", "HKDSE Математика · бета", "HKDSE Математика · бета", "HKDSE მათემატიკა · ბეტა", "HKDSE Mathematics (Compulsory) · Beta", "數學（必修部分）· 測試版"), zorunlu: true, calisir: true },
     { id: "dse_m2", ad: metin("HKDSE Matematik Uzatma M1/M2 · Beta", "HKDSE Математика M1/M2 · бета", "HKDSE Математика M1/M2 · бета", "HKDSE მათემატიკა M1/M2 · ბეტა", "HKDSE Mathematics Extended M1/M2 · Beta", "數學延伸部分 M1/M2 · 測試版"), zorunlu: false, calisir: true },
-    { id: "dse_cn", ad: metin("Çin Dili", "", "", "", "Chinese Language", "中國語文"), zorunlu: true, calisir: false },
-    { id: "dse_en", ad: metin("İngilizce", "", "", "", "English Language", "英國語文"), zorunlu: true, calisir: false },
-    { id: "dse_csd", ad: metin("Vatandaşlık ve Sosyal Gelişim", "", "", "", "Citizenship and Social Development", "公民與社會發展"), zorunlu: true, calisir: false },
-    { id: "dse_fizik", ad: metin("Fizik", "", "", "", "Physics", "物理"), zorunlu: false, calisir: false }
+    { id: "dse_cn", ad: metin("Çin Dili", "Китайский язык", "Китайська мова", "ჩინური ენა", "Chinese Language", "中國語文"), zorunlu: true, calisir: false },
+    { id: "dse_en", ad: metin("İngilizce", "Английский язык", "Англійська мова", "ინგლისური ენა", "English Language", "英國語文"), zorunlu: true, calisir: false },
+    { id: "dse_csd", ad: metin("Vatandaşlık ve Sosyal Gelişim", "Гражданское и социальное развитие", "Громадянський і соціальний розвиток", "სამოქალაქო და სოციალური განვითარება", "Citizenship and Social Development", "公民與社會發展"), zorunlu: true, calisir: false },
+    { id: "dse_fizik", ad: metin("Fizik", "Физика", "Фізика", "ფიზიკა", "Physics", "物理"), zorunlu: false, calisir: false }
   ],
   tr: [
     { id: "tyt_matematik", ad: metin("TYT Matematik", "Математика TYT (Турция)", "Математика TYT (Туреччина)", "მათემატიკა TYT (თურქეთი)", "TYT Mathematics", "TYT 數學"), zorunlu: true, calisir: true },
-    { id: "tyt_turkce", ad: metin("TYT Türkçe", "", "", "", "TYT Turkish", "TYT 土耳其語"), zorunlu: true, calisir: true },
-    { id: "ayt_matematik", ad: metin("AYT Matematik (11-12. sınıf)", "", "", "", "AYT Mathematics (grades 11-12)", "AYT 數學（11–12 年級）"), zorunlu: false, calisir: true },
-    { id: "ayt_fizik", ad: metin("AYT Fizik (Vektörler, Elektrik-Manyetizma, Modern Fizik)", "", "", "", "AYT Physics (Vectors, Electromagnetism, Modern Physics)", "AYT 物理（向量、電磁學、近代物理）"), zorunlu: false, calisir: true },
-    { id: "ayt_kimya", ad: metin("AYT Kimya (Atom Teorisi, Gazlar, Organik Kimya)", "", "", "", "AYT Chemistry (Atomic Theory, Gases, Organic Chemistry)", "AYT 化學（原子理論、氣體、有機化學）"), zorunlu: false, calisir: true },
-    { id: "ayt_biyoloji", ad: metin("AYT Biyoloji (Hücresel Solunum, Genetik, Bitki Biyolojisi)", "", "", "", "AYT Biology (Cellular Respiration, Genetics, Plant Biology)", "AYT 生物（細胞呼吸、遺傳學、植物生物學）"), zorunlu: false, calisir: true }
+    { id: "tyt_turkce", ad: metin("TYT Türkçe", "Турецкий язык TYT", "Турецька мова TYT", "თურქული ენა TYT", "TYT Turkish", "TYT 土耳其語"), zorunlu: true, calisir: true },
+    { id: "ayt_matematik", ad: metin("AYT Matematik (11-12. sınıf)", "Математика AYT (11–12 класс)", "Математика AYT (11–12 клас)", "მათემატიკა AYT (11–12 კლასი)", "AYT Mathematics (grades 11-12)", "AYT 數學（11–12 年級）"), zorunlu: false, calisir: true },
+    { id: "ayt_fizik", ad: metin("AYT Fizik (Vektörler, Elektrik-Manyetizma, Modern Fizik)", "Физика AYT (векторы, электромагнетизм, современная физика)", "Фізика AYT (вектори, електромагнетизм, сучасна фізика)", "ფიზიკა AYT (ვექტორები, ელექტრომაგნეტიზმი, თანამედროვე ფიზიკა)", "AYT Physics (Vectors, Electromagnetism, Modern Physics)", "AYT 物理（向量、電磁學、近代物理）"), zorunlu: false, calisir: true },
+    { id: "ayt_kimya", ad: metin("AYT Kimya (Atom Teorisi, Gazlar, Organik Kimya)", "Химия AYT (строение атома, газы, органическая химия)", "Хімія AYT (будова атома, гази, органічна хімія)", "ქიმია AYT (ატომის აგებულება, აირები, ორგანული ქიმია)", "AYT Chemistry (Atomic Theory, Gases, Organic Chemistry)", "AYT 化學（原子理論、氣體、有機化學）"), zorunlu: false, calisir: true },
+    { id: "ayt_biyoloji", ad: metin("AYT Biyoloji (Hücresel Solunum, Genetik, Bitki Biyolojisi)", "Биология AYT (клеточное дыхание, генетика, биология растений)", "Біологія AYT (клітинне дихання, генетика, біологія рослин)", "ბიოლოგია AYT (უჯრედული სუნთქვა, გენეტიკა, მცენარეთა ბიოლოგია)", "AYT Biology (Cellular Respiration, Genetics, Plant Biology)", "AYT 生物（細胞呼吸、遺傳學、植物生物學）"), zorunlu: false, calisir: true }
   ],
   ru: [
-    { id: "ege_matematik", ad: metin("", "Математика (база/профиль)", "", "", "Mathematics (basic/profile)", "數學（基礎／專業）"), zorunlu: true, calisir: true },
-    { id: "ege_rusca", ad: metin("", "Русский язык", "", "", "Russian Language", "俄語"), zorunlu: true, calisir: true },
-    { id: "ege_fizik", ad: metin("", "Физика", "", "", "Physics", "物理"), zorunlu: false, calisir: true },
-    { id: "ege_kimya", ad: metin("", "Химия", "", "", "Chemistry", "化學"), zorunlu: false, calisir: true },
-    { id: "ege_biyoloji", ad: metin("", "Биология", "", "", "Biology", "生物"), zorunlu: false, calisir: true },
-    { id: "ege_tarih", ad: metin("", "История", "", "", "History", "歷史"), zorunlu: false, calisir: true }
+    { id: "ege_matematik", ad: metin("Matematik (temel/profil)", "Математика (база/профиль)", "Математика (база/профіль)", "მათემატიკა (საბაზო/პროფილური)", "Mathematics (basic/profile)", "數學（基礎／專業）"), zorunlu: true, calisir: true },
+    { id: "ege_rusca", ad: metin("Rusça", "Русский язык", "Російська мова", "რუსული ენა", "Russian Language", "俄語"), zorunlu: true, calisir: true },
+    { id: "ege_fizik", ad: metin("Fizik", "Физика", "Фізика", "ფიზიკა", "Physics", "物理"), zorunlu: false, calisir: true },
+    { id: "ege_kimya", ad: metin("Kimya", "Химия", "Хімія", "ქიმია", "Chemistry", "化學"), zorunlu: false, calisir: true },
+    { id: "ege_biyoloji", ad: metin("Biyoloji", "Биология", "Біологія", "ბიოლოგია", "Biology", "生物"), zorunlu: false, calisir: true },
+    { id: "ege_tarih", ad: metin("Tarih", "История", "Історія", "ისტორია", "History", "歷史"), zorunlu: false, calisir: true }
   ],
   ua: [
-    { id: "nmt_matematik", ad: metin("", "", "Математика", "", "Mathematics", "數學"), zorunlu: true, calisir: true },
-    { id: "nmt_ukraynaca", ad: metin("", "", "Українська мова", "", "Ukrainian Language", "烏克蘭語"), zorunlu: true, calisir: true },
-    { id: "nmt_tarih", ad: metin("", "", "Історія України", "", "History of Ukraine", "烏克蘭歷史"), zorunlu: true, calisir: true },
-    { id: "nmt_fizik", ad: metin("", "", "Фізика (за вибором)", "", "Physics (elective)", "物理（選修）"), zorunlu: false, calisir: true },
-    { id: "nmt_biyoloji", ad: metin("", "", "Біологія (за вибором)", "", "Biology (elective)", "生物（選修）"), zorunlu: false, calisir: true }
+    { id: "nmt_matematik", ad: metin("Matematik", "Математика", "Математика", "მათემატიკა", "Mathematics", "數學"), zorunlu: true, calisir: true },
+    { id: "nmt_ukraynaca", ad: metin("Ukraynaca", "Украинский язык", "Українська мова", "უკრაინული ენა", "Ukrainian Language", "烏克蘭語"), zorunlu: true, calisir: true },
+    { id: "nmt_tarih", ad: metin("Ukrayna Tarihi", "История Украины", "Історія України", "უკრაინის ისტორია", "History of Ukraine", "烏克蘭歷史"), zorunlu: true, calisir: true },
+    { id: "nmt_fizik", ad: metin("Fizik (seçmeli)", "Физика (по выбору)", "Фізика (за вибором)", "ფიზიკა (არჩევითი)", "Physics (elective)", "物理（選修）"), zorunlu: false, calisir: true },
+    { id: "nmt_biyoloji", ad: metin("Biyoloji (seçmeli)", "Биология (по выбору)", "Біологія (за вибором)", "ბიოლოგია (არჩევითი)", "Biology (elective)", "生物（選修）"), zorunlu: false, calisir: true }
   ],
   ge: [
-    { id: "naec_gurcuce", ad: metin("", "", "", "ქართული ენა და ლიტერატურა", "Georgian Language & Literature", "格魯吉亞語文及文學"), zorunlu: true, calisir: true },
-    { id: "naec_matematik", ad: metin("", "", "", "მათემატიკა", "Mathematics", "數學"), zorunlu: false, calisir: true },
-    { id: "naec_fizik", ad: metin("", "", "", "ფიზიკა (არჩევითი)", "Physics (elective)", "物理（選修）"), zorunlu: false, calisir: true },
-    { id: "naec_tarih", ad: metin("", "", "", "ისტორია (არჩევითი)", "History (elective)", "歷史（選修）"), zorunlu: false, calisir: true }
+    { id: "naec_gurcuce", ad: metin("Gürcü Dili ve Edebiyatı", "Грузинский язык и литература", "Грузинська мова і література", "ქართული ენა და ლიტერატურა", "Georgian Language & Literature", "格魯吉亞語文及文學"), zorunlu: true, calisir: true },
+    { id: "naec_matematik", ad: metin("Matematik", "Математика", "Математика", "მათემატიკა", "Mathematics", "數學"), zorunlu: false, calisir: true },
+    { id: "naec_fizik", ad: metin("Fizik (seçmeli)", "Физика (по выбору)", "Фізика (за вибором)", "ფიზიკა (არჩევითი)", "Physics (elective)", "物理（選修）"), zorunlu: false, calisir: true },
+    { id: "naec_tarih", ad: metin("Tarih (seçmeli)", "История (по выбору)", "Історія (за вибором)", "ისტორია (არჩევითი)", "History (elective)", "歷史（選修）"), zorunlu: false, calisir: true }
   ]
 };
 
@@ -452,7 +460,7 @@ function renderUlkeSec() {
   ULKELER.filter(u => u.kod !== "hk" || !AX_MAGAZA).forEach(ulke => {
     const btn = document.createElement("button");
     btn.className = "card";
-    btn.innerHTML = `<span class="ux">${({TR:"🎓",RU:"📘",UA:"📗",GE:"📙",HK:"🧪"})[ulke.kod.toUpperCase()]||"🎓"}</span><div><div class="ad">${state.aktifDil==="hk"?(ULKE_AD_HK[ulke.kod]||ulke.gorunenAd):state.aktifDil==="en"?(ulke.gorunenAdEn||ulke.gorunenAd):ulke.gorunenAd}</div><div class="sinav">${state.aktifDil==="hk"?(ulke.sinavHK||ulke.sinavAdi):ulke.sinavAdi}</div></div><span class="ok">›</span>`;
+    btn.innerHTML = `<span class="ux">${({TR:"🎓",RU:"📘",UA:"📗",GE:"📙",HK:"🧪"})[ulke.kod.toUpperCase()]||"🎓"}</span><div><div class="ad">${ulkeAdi(ulke)}</div><div class="sinav">${state.aktifDil==="hk"?(ulke.sinavHK||ulke.sinavAdi):ulke.sinavAdi}</div></div><span class="ok">›</span>`;
     btn.onclick = () => {
       state.secilenUlke = ulke;
       if (state.aktifDil !== "en" && state.aktifDil !== "hk") state.aktifDil = ulke.dil;
@@ -473,7 +481,7 @@ function renderKonuSec() {
   const ulke = state.secilenUlke;
   const konular = KONULAR[ulke.kod];
   app.innerHTML = `
-    <h1 style="font-size:22px">${state.aktifDil==="hk"?(ULKE_AD_HK[ulke.kod]||ulke.gorunenAd):state.aktifDil==="en"?(ulke.gorunenAdEn||ulke.gorunenAd):ulke.gorunenAd}</h1>
+    <h1 style="font-size:22px">${ulkeAdi(ulke)}</h1>
     <div class="subtitle">${state.aktifDil==="hk"?(ulke.sinavHK||ulke.sinavAdi):ulke.sinavAdi}</div>
     <div class="list" id="konu-list"></div>
   `;
