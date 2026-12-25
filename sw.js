@@ -1,8 +1,8 @@
 // AXIOX Arena service worker — ÇEVRİMDIŞI MOD: ilk açılışta oyun dosyaları önbelleğe alınır; internet yoksa önbellekten açılır.
 // Sayfa: önce ağ (3 sn zaman aşımı) → yoksa önbellek. Diğer dosyalar ve yazı tipleri: önce önbellek → yoksa ağ (ve kaydet).
-const C='axiox-cache-hk-en2';
-const D=["./", "./index.html", "./manifest.json", "./version.json", "./logo.png", "./axiox_icon_192.png", "./axiox_icon_512.png", "./axiox_icon_192_maskable.png", "./axiox_icon_512_maskable.png"];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(D.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));});
+const C='axiox-cache-hk-en2-simge2';
+const D=["./", "./index.html", "./manifest.json", "./version.json", "./logo.png", "./ax-simge-192.png", "./ax-simge-512.png", "./ax-simge-192-maske.png", "./ax-simge-512-maske.png"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(D.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
 function kaydet(req,res){if(res&&res.ok&&!res.redirected){const k=res.clone();caches.open(C).then(c=>c.put(req,k)).catch(()=>{});}return res;}
 // Yönlendirilmiş yanıt (depo adı değişince GitHub yönlendirir) sayfaya doğrudan verilemez → temiz kopya
